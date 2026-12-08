@@ -1,0 +1,71 @@
+/* Ritsumeikan branding. The supplied logo is displayed without recoloring. */
+:root{
+  --navy:#571e2b;--ink:#3e2b30;--muted:#88757d;
+  --paper:#f7f4f5;--line:#e9dfe2;--red:#922d40;
+  --brand:#922d40;--brand-dark:#571e2b;--brand-soft:#f5e5e9;
+}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline-color:#ba7180}
+.topbar{background:var(--brand-dark)}
+.wordmark b{color:#f3c6cb}.wordmark small{color:#dfbac2}
+.topbar .text-button{color:#f3dde2}
+.topbar select{border-color:#a35a6c;color:#fff4f6;background:#702b3c}
+.topbar select option{background:#702b3c}
+.logo-frame{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:44px;height:62px;padding:5px 7px;background:#fff;border-radius:5px}
+.brand-logo{display:block;width:100%;height:100%;object-fit:contain}
+.button,.button.red{background:var(--brand)}
+.button:hover,.button.red:hover{background:#7b2033}
+.button.light{background:#fff;color:var(--ink)}
+.text-button,.log-link{color:var(--brand)}
+.hero h1,.landing-bottom h2{color:#512a35}
+.hero p{color:#7e6670}.hero .scene{box-shadow:0 20px 50px #61253612}
+.intro-strip{background:#f1dfe3;color:#6b2b3b}
+.intro-strip span{color:#865260}.intro-strip>div{border-left-color:#d7aeb8}
+.scene-tag{color:#6b3f4d}
+.season-banner{background:#f2e5e8;border-color:#ead4da}
+.season-kicker{color:#9c6676}.season-kicker span{color:#93364b}
+.season-info h1{color:#5e2737}.season-info p{color:#8b6672}
+.month-track .bar{background:#e3c8cf}.month-track .bar i{background:#ae5c70}
+.month-track>span{color:#987680}
+.season-art:after{background:linear-gradient(90deg,#f2e5e8,transparent 40%)}
+.control-button{background:#f6e9ed;color:#973c50}
+.transport select{background:#faf5f7;border-color:#e9dfe2;color:#805967}
+.feed-header h2{color:#4a2d38}
+.feed-filters button:hover{background:#f0e6e9}
+.feed-filters button.active{background:#edd6de;border-color:#dfb8c4;color:#8f3248}
+.live-feed:focus-visible{outline-color:#c692a1}
+.event-new{color:#aa596e}
+.just-arrived{border-color:#cf9ca9;box-shadow:0 4px 18px #8e30480b}
+.new-posts{background:var(--brand);box-shadow:0 6px 20px #682b3c40}
+.event-main h3{color:#4a343d}
+.event-club{--event-color:#a5657b;--event-bg:#f9eef2}
+.event-decision{--event-color:#ab4d69;--event-bg:#faedf1}
+.feed-footnote .log-link{color:#995568}
+.feed-score{color:#9a4258}.feed-score span{color:#a27b86}
+.report-action{background:#f5e5e9;color:#9b4057}
+.player-avatar{background:#f5e5e9;color:#a04d63}
+.player-card h2,.card-title h3{color:#583e49}
+.status-meter .bar i{background:#b97688}
+.meter-athletic .bar i{background:#7eb6ca}
+.meter-leadership .bar i{background:#cc99a6}
+.meter-energy .bar i{background:#80bba3}
+.meter-social .bar i{background:#d9ac8f}
+.meter-english .bar i{background:#899fd1}
+.quick-links button{border-color:#e7cbd3;background:#f7eaee;color:#9d4a5f}
+.quick-links button:last-child{background:#fff;color:#826772}
+.quick-links small{background:#eed5de;color:#a55b70}
+.modal-backdrop{background:#421e2c70}
+.modal{background:#fcf9fa;box-shadow:0 28px 90px #481e2c30}
+.modal h2{color:#4c303a}
+.choice:hover{border-color:#d29cae;background:#fbf0f3}
+.choice b{color:#72515e}
+.grade-table thead th{background:#f5e5e9;color:#98566d}
+.grade-table tfoot{background:#f8edf0}
+.diploma{background:#602536}.diploma .big-score{color:#f1c4c8}
+.status-modal-meters .bar i{background:#b9778c}
+.mobile-summary small{color:#a98793}.mobile-summary b{color:#845466}
+.mobile-summary svg{color:#b86f85}
+.mobile-dock button:first-child{color:#a34b65}
+@media(max-width:780px){
+  .logo-frame{width:34px;height:49px;padding:4px 5px}
+  .topbar .wordmark{gap:10px}
+}

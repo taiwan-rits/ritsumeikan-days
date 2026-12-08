@@ -1,0 +1,22 @@
+.facility-shot{margin:14px 0 16px;border-radius:12px;overflow:hidden;border:1px solid #eadfe2;background:#faf7f8;max-width:600px}
+.facility-shot img{display:block;width:100%;height:auto;aspect-ratio:2;object-fit:cover}
+.facility-shot figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;padding:9px 12px;font-size:11px;color:#856574}
+.facility-shot a{font-size:9px;color:#9a808b}.facility-shot b{font-weight:600}
+.facility-description{font-size:11px!important;color:#896c79!important;line-height:1.8!important;padding:0 12px 11px;margin:0!important}
+.facility-gallery{display:grid;grid-template-columns:1fr 1fr;gap:15px}.facility-gallery>section>p{display:none}.facility-gallery .facility-shot{margin:0}
+.event-explanation,.event-context{background:#faf3f5;border-left:2px solid #d9a5b5;border-radius:6px;padding:10px 12px;color:#7d5666!important;font-size:12px!important;line-height:1.9!important;margin:13px 0!important}
+.event-context{background:#f8f6f7;border-left-color:#dbcbd1}
+.feed-score small{font-size:18px;color:#a88090}
+.rating-badge{display:inline-grid;place-items:center;min-width:32px;height:32px;border-radius:9px;background:#f3e3e9;color:#913449;font-size:21px;font-weight:800}
+.rating-1,.rating-2{background:#fff0e7;color:#b77345}.rating-5{background:#eaf3ee;color:#438970}
+.rating-dots{font-size:9px;margin-left:10px;letter-spacing:3px;color:#c88e9f;white-space:nowrap}
+.annual-table th,.annual-table td{padding:11px 14px}
+.result-presentation{text-align:center}.result-presentation h2{font-size:28px}.result-intro{text-align:left;line-height:1.95;font-size:14px!important}
+.reveal-number{font-size:clamp(66px,10vw,110px);font-weight:800;letter-spacing:-.045em;color:#962e47;font-variant-numeric:tabular-nums;line-height:1.1;margin:25px 0 12px;animation:resultArrival .5s ease}
+.reveal-status{font-weight:700;color:#95616f!important;min-height:26px}
+.reveal-grades{transition:opacity .4s}.reveal-grades .table-scroll{margin-top:10px}.reveal-grades .grade-table th,.reveal-grades .grade-table td{padding:6px 12px;font-size:13px}
+.reveal-grades .rating-badge{height:25px;min-width:25px;font-size:17px}.reveal-grades .rating-dots{font-size:8px}
+@keyframes resultArrival{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+@media(max-width:780px){.facility-shot{border-radius:10px}.facility-shot figcaption{padding:7px 10px}.facility-shot a{font-size:8px}.event-explanation,.event-context{font-size:12px!important}.result-presentation h2{font-size:23px}.result-intro{font-size:13px!important}.rating-dots{display:none}.annual-table th,.annual-table td{padding:9px 10px}.reveal-number{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.reveal-number{animation:none}.reveal-grades{transition:none}}
+@media(max-width:780px){.facility-gallery{grid-template-columns:1fr}}

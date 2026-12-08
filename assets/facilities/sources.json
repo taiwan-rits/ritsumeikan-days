@@ -1,0 +1,156 @@
+[
+  {
+    "name": "エントランスホール",
+    "path": "assets/facilities/thumb1.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb1.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-1.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  },
+  {
+    "name": "メディアセンター",
+    "path": "assets/facilities/thumb12.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb12.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-12.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  },
+  {
+    "name": "自習室",
+    "path": "assets/facilities/thumb14.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb14.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-14.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  },
+  {
+    "name": "プレゼンテーションルーム",
+    "path": "assets/facilities/thumb11.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb11.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-11.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  },
+  {
+    "name": "クリエイティブエリア",
+    "path": "assets/facilities/thumb5.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb5.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-5.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  },
+  {
+    "name": "カフェテリア",
+    "path": "assets/facilities/thumb4.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb4.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-4.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  },
+  {
+    "name": "教室前オープンスペース",
+    "path": "assets/facilities/thumb2.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb2.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-2.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  },
+  {
+    "name": "清和会記念ホール",
+    "path": "assets/facilities/thumb16.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb16.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-16.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  },
+  {
+    "name": "HR",
+    "path": "assets/facilities/thumb3.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb3.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-3.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  },
+  {
+    "name": "理科教室",
+    "path": "assets/facilities/thumb22.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb22.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-22.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  },
+  {
+    "name": "課題研究室",
+    "path": "assets/facilities/thumb10.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb10.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-10.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  },
+  {
+    "name": "瑞兆軒(日本文化室)",
+    "path": "assets/facilities/thumb15.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb15.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-15.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  },
+  {
+    "name": "第1グラウンド",
+    "path": "assets/facilities/thumb19.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb19.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-19.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  },
+  {
+    "name": "第2グラウンド",
+    "path": "assets/facilities/thumb20.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb20.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-20.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  },
+  {
+    "name": "第3グラウンド",
+    "path": "assets/facilities/thumb6.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb6.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-6.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  },
+  {
+    "name": "屋内プール",
+    "path": "assets/facilities/thumb13.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb13.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-13.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  },
+  {
+    "name": "武道場",
+    "path": "assets/facilities/thumb9.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb9.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-9.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  },
+  {
+    "name": "第1アリーナ",
+    "path": "assets/facilities/thumb18.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb18.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-18.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  },
+  {
+    "name": "第2アリーナ",
+    "path": "assets/facilities/thumb8.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb8.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-8.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  },
+  {
+    "name": "第3アリーナ",
+    "path": "assets/facilities/thumb21.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb21.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-21.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  },
+  {
+    "name": "体育棟屋上テニスコート",
+    "path": "assets/facilities/thumb17.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb17.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-17.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  },
+  {
+    "name": "屋上",
+    "path": "assets/facilities/thumb7.jpg",
+    "url": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/thumb7.jpg",
+    "panorama": "https://www.ritsumei.ac.jp/nkc/assets/img/introduce/facilities/facilities_img360-7.jpg",
+    "source": "https://www.ritsumei.ac.jp/nkc/introduce/facilities/"
+  }
+]
