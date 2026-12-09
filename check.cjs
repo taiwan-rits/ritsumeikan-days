@@ -3,7 +3,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const elements=new Map(),storage=new Map();
 function element(id){if(!elements.has(id))elements.set(id,{innerHTML:'',textContent:'',value:'',style:{},dataset:{},classList:{add(){},remove(){}},focus(){},querySelector(){return element('dialog');},querySelectorAll(){return[];}});return elements.get(id);}
 const context=vm.createContext({console,Math,JSON,Date,Blob,URL,setTimeout(){},clearTimeout(){},setInterval(){},performance:{now:()=>0},fetch:()=>new Promise(()=>{}),localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},document:{getElementById:element,documentElement:{},hidden:false,addEventListener(){},createElement:()=>({click(){}})},window:{addEventListener(){}}});
-for(const file of ['content.js','experiences.js','incidents.js','campus-life.js','game.js'])vm.runInContext(fs.readFileSync(`${__dirname}/${file}`,'utf8'),context,{filename:file});
+for(const file of ['content.js','experiences.js','incidents.js','campus-life.js','youth-life.js','game.js'])vm.runInContext(fs.readFileSync(`${__dirname}/${file}`,'utf8'),context,{filename:file});
 const run=code=>vm.runInContext(code,context);
 run('render=()=>{}');
 let completed=0,decisionTotals=[],autoShares=[];
@@ -126,7 +126,26 @@ for(const locale of ['ja','en','zh'])for(const [first,last]of [[40,70],[85,85],[
  assert.ok(html.includes('teacher-letter'));assert.ok(html.includes('SS'));assert.ok(html.includes('GL'));assert.ok(!html.includes('<img src=x'));assert.ok(!html.includes('undefined'));
  assert.ok(run('teacherComments().every(p=>typeof p==="string"&&p.length>0)'));
 }
-run("lang='ja';s.reports=[{average:40},{average:70}]");assert.ok(run("teacherComments().some(p=>p.includes('伸び'))"));
+// Youth events respect relationship, year, season and one-time restrictions.
+assert.equal(run("INCIDENTS.filter(e=>e.group==='youth').length"),72);
+assert.ok(run("INCIDENTS.filter(e=>e.group==='youth').every(e=>e.once&&(!e.facility||FACILITIES[e.facility])&&[e.title,e.text].every(v=>v.length===3&&v.every(Boolean)))"));
+run("newStudent('Youth Test');s.month=16;s.club='soccer';s.committee=4;s.partner=false");
+assert.ok(run("incidentEligible(INCIDENTS.find(e=>e.id==='youth-three-crushes'))"));
+assert.ok(!run("incidentEligible(INCIDENTS.find(e=>e.id==='youth-couple-lunch'))"));
+run('s.partner=true');
+assert.ok(!run("incidentEligible(INCIDENTS.find(e=>e.id==='youth-three-crushes'))"));
+assert.ok(run("incidentEligible(INCIDENTS.find(e=>e.id==='youth-couple-lunch'))"));
+run("s.partner=false;recordIncident(INCIDENTS.find(e=>e.id==='youth-three-crushes'))");
+assert.equal(run('s.partner'),false,'Approaches must not automatically start a relationship');assert.equal(run('s.pending'),null);
+assert.ok(!run("incidentEligible(INCIDENTS.find(e=>e.id==='youth-three-crushes'))"));
+run('s=migrateSave(JSON.parse(localStorage.getItem(SAVE_KEY)))');
+assert.ok(!run("incidentEligible(INCIDENTS.find(e=>e.id==='youth-three-crushes'))"),'One-time flags survive reload');
+run('s.month=0');assert.ok(!run("incidentEligible(INCIDENTS.find(e=>e.id==='youth-festival-queue'))"));
+run('s.month=5');assert.ok(run("incidentEligible(INCIDENTS.find(e=>e.id==='youth-festival-queue'))"));
+run("s.month=0;s.eventSeen={};playAutomatically(campEvent())");assert.ok(run("s.logs.some(l=>l.eventId==='youth-makino-improv')"));
+run("s.month=23;s.tripCompleted=false;schoolEvent()");assert.equal(run("s.logs.filter(l=>l.eventId?.startsWith('youth-trip-')).length"),1,'Trip stories must have a real slot during the trip');
+run('schoolEvent()');assert.equal(run("s.logs.filter(l=>l.eventId?.startsWith('youth-trip-')).length"),1);
+run("s.month=35;s.course='GL';lang='ja';s.reports=[{average:40},{average:70}]");assert.ok(run("teacherComments().some(p=>p.includes('伸び'))"));
 run('s.reports=[{average:85},{average:85}]');assert.ok(run("teacherComments().some(p=>p.includes('高い水準'))"));
 run('s.reports=[{average:40},{average:35}]');assert.ok(run("teacherComments().some(p=>p.includes('相談'))"));
 run("s.year3Course=undefined;s.club=null;s.prizes=[];s.committees=[];renderGraduation()");assert.ok(element('app').innerHTML.includes('担任の先生から、あなたへ'),'Old graduation saves also receive a letter');

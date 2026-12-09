@@ -198,6 +198,7 @@ function applyEvent(event,index,automatic=false){
  const entry=log(event.title,text,option.effects||{},event.category==='club'?'club':'life');
  entry.mode=automatic?'auto':'decision';entry.kind=automatic?(event.category==='club'?'club':['study','research'].includes(event.category)?'study':'life'):'decision';
  if(event.info)entry.info=event.info;if(event.facility)entry.facility=event.facility;if(event.id)entry.eventId=event.id;if(event.facility)entry.facility=event.facility;
+ if(event.id==='makino-play')contextualYouthEvent('makino');
  save();return entry;
 }
 function resolveEvent(event,index){applyEvent(event,index,false);finishPending();if(event.id==='trip-join'){s.pending={type:'tripDestination'};save();render();}}
@@ -349,7 +350,7 @@ function dispatch(slot){const m=month(),y=year();
  if([6,10,1].includes(m)&&s.committee!==null){committeeWork();return;}
  dailyEvent();
 }
-function schoolEvent(){const m=month(),y=year();if(y===2&&m===3){schoolTrip();return;}
+function schoolEvent(){const m=month(),y=year();if(y===2&&m===3){const fresh=!s.tripCompleted;schoolTrip();if(fresh)contextualYouthEvent('trip');return;}
  if(s.duty[y-1]===s.month%12)log(L('今日は日直','Classroom duty today','今天值日'),L('朝の連絡を確認し、黒板や教室を整えました。','You checked announcements and tidied the classroom.','确认通知并整理黑板和教室。'),{leadership:1});
  if(y===2&&m===6&&s.president)log(L('生徒会長の仕事が始まった','Starting as student council president','开始学生会长的工作'),L('文化祭や体育祭に向けて、執行部で担当と日程を確認しました。','You reviewed roles and schedules for festivals with the council.','和学生会确认文化祭及体育祭的分工与日程。'),{leadership:3});
  if(m===4){
@@ -400,15 +401,21 @@ function selectEpisode(category=null){
  const event=JSON.parse(JSON.stringify(chosen));if(chosen.category==='committee')event.text=event.text.map((v,i)=>`${COMMITTEES[s.committee][i]}: ${v}`);
  ask(event);
 }
-function incidentEligible(e){
- const club=clubData();return (!e.requiresClub||!!club)&&(!e.sportsOnly||club?.[1]===0)&&(!e.cultureOnly||club?.[1]===1)&&(!e.requiresCommittee||s.committee!==null)&&(!e.clubs||e.clubs.includes(s.club))&&(!e.courses||e.courses.includes(s.course))&&(!e.minYear||year()>=e.minYear)&&(!e.months||e.months.includes(month()))&&(!e.maxAcademic||s.stats.academic<=e.maxAcademic);
+function incidentEligible(e,trigger=null){
+ const club=clubData();return (!e.trigger||e.trigger===trigger)&&(!e.once||!s.incidentSeen[e.id])&&(!e.singleOnly||!s.partner)&&(!e.partnerOnly||s.partner)&&(!e.requiresClub||!!club)&&(!e.sportsOnly||club?.[1]===0)&&(!e.cultureOnly||club?.[1]===1)&&(!e.requiresCommittee||s.committee!==null)&&(!e.clubs||e.clubs.includes(s.club))&&(!e.courses||e.courses.includes(s.course))&&(!e.minYear||year()>=e.minYear)&&(!e.maxYear||year()<=e.maxYear)&&(e.minMonth===undefined||s.month>=e.minMonth)&&(!e.afterTrip||s.tripCompleted)&&(!e.months||e.months.includes(month()))&&(!e.maxAcademic||s.stats.academic<=e.maxAcademic);
 }
 function incidentEvent(){
  const eligible=INCIDENTS.filter(incidentEligible),unseen=eligible.filter(e=>!s.incidentSeen[e.id]);let pool=unseen.length?unseen:eligible;
- const clubPool=pool.filter(e=>e.id.startsWith('club-scene-')||e.id==='club-study-drop');if(s.club&&clubPool.length&&Math.random()<.42)pool=clubPool;
+ const youthPool=pool.filter(e=>e.group==='youth');
+ if(youthPool.length&&Math.random()<.35)pool=youthPool;
+ else{const clubPool=pool.filter(e=>e.id.startsWith('club-scene-')||e.id==='club-study-drop');if(s.club&&clubPool.length&&Math.random()<.42)pool=clubPool;}
  const draw=Math.random(),desired=draw<.44?'lucky':draw<.82?'mishap':'life';const preferred=pool.filter(e=>e.kind===desired);if(preferred.length)pool=preferred;
  const minimum=Math.min(...pool.map(e=>s.incidentSeen[e.id]||0));pool=pool.filter(e=>(s.incidentSeen[e.id]||0)===minimum);
- const event=pick(pool);if(!event)return;s.incidentSeen[event.id]=(s.incidentSeen[event.id]||0)+1;
+ const event=pick(pool);if(!event)return;return recordIncident(event);
+}
+function contextualYouthEvent(trigger){const pool=INCIDENTS.filter(e=>e.group==='youth'&&e.trigger===trigger&&incidentEligible(e,trigger));if(pool.length)return recordIncident(pick(pool));}
+function recordIncident(event){
+ s.incidentSeen[event.id]=(s.incidentSeen[event.id]||0)+1;
  const entry=log(event.title,event.text,event.effects);entry.eventId=event.id;entry.kind=event.kind;entry.mode='auto';if(event.info)entry.info=event.info;if(event.facility)entry.facility=event.facility;
  if(event.train)s.clubSkill=clamp(s.clubSkill+event.train);save();return entry;
 }
