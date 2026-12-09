@@ -20,3 +20,6 @@
 @media(max-width:780px){.facility-shot{border-radius:10px}.facility-shot figcaption{padding:7px 10px}.facility-shot a{font-size:8px}.event-explanation,.event-context{font-size:12px!important}.result-presentation h2{font-size:23px}.result-intro{font-size:13px!important}.rating-dots{display:none}.annual-table th,.annual-table td{padding:9px 10px}.reveal-number{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){.reveal-number{animation:none}.reveal-grades{transition:none}}
 @media(max-width:780px){.facility-gallery{grid-template-columns:1fr}}
+.teacher-letter{margin:32px 0;padding:clamp(24px,5vw,48px);border:1px solid #e3ced4;border-top:4px solid #913449;border-radius:12px;background:#fffcf9;box-shadow:0 8px 28px #66223808}
+.teacher-letter .eyebrow{color:#913449;font-size:10px;letter-spacing:.12em}.teacher-letter h2{margin:12px 0 26px;font-size:clamp(21px,4vw,28px)}
+.teacher-letter p{max-width:70ch;line-height:2.1;margin:16px 0;color:#55494c;font-size:15px}.teacher-letter .teacher-recipient{font-weight:700;color:#793346}.teacher-letter .teacher-signature{text-align:right;margin-top:26px;font-size:13px;color:#886976}

@@ -18,6 +18,7 @@ for(const course of ['CE','SS','GL','SSG'])for(const locale of ['ja','en','zh'])
   if(type==='committee')run('s.committee=0;s.committees.push({year:year(),id:0});finishPending()');
   else if(type==='club')run("s.club='hockeyM';finishPending()");
   else if(type==='course')run(`s.nextCourse='${course}';finishPending()`);
+  else if(type==='year3Course')run(`chooseYear3Course('${course}')`);
   else if(type==='tripDestination')run("s.tripDestination='cairns';finishPending()");
   else if(type==='event')run(`resolveEvent(s.pending.event,${iterations}%s.pending.event.options.length)`);
   else if(type==='exam')run("s.pending.stage='result';renderExam(s.pending);$('examDone').onclick()");
@@ -105,4 +106,28 @@ run("lang='ja';s.pending={type:'club'};overlay=null;view='game';renderOverlay()"
 run("s.pending=null;s.reveals=[];s.stats.academic=12;s.month=3;s.exams=[];s.reports=[];s.annualReports=[];s.remedial=[];generateExam()");assert.ok(run('s.reports[0].scores.some(x=>x.score<50)'));assert.ok(run('s.remedial.length>0'));
 assert.ok(run("s.logs.some(l=>l.title[0]==='成績について担任と面談')"));
 for(const destination of ['taiwan','cairns','hongkong','okinawa']){run(`s.tripCompleted=false;s.month=23;s.tripDestination='${destination}';schoolTrip()`);assert.ok(run(`s.logs.at(-1).title[0].includes(TRIP_DESTINATIONS.find(d=>d.id==='${destination}').name[0])`));}
-console.log(`PASS: ${completed} full playthroughs; 9 automatic term reports, 15 exam events, 6 automatic TOEFL results; automatic feed share ${Math.round(Math.min(...autoShares)*100)}–${Math.round(Math.max(...autoShares)*100)}%, ${Math.min(...decisionTotals)}–${Math.max(...decisionTotals)} optional routine choices. ${run('INCIDENTS.length')} automatic incidents + ${run('EPISODES.length')} contextual episodes. Archives, score boundaries, pause/save behavior, migration and unique event decks verified. TOEFL baseline: ${rates.initial*100}% / ${rates.final*100}%.`);
+// All 16 course pairs: keep the current course, or transfer only as requested.
+const transfers={CE:['CE'],SS:['SS','CE','GL'],GL:['GL','CE'],SSG:['SSG','CE','GL']};
+for(const [from,allowed]of Object.entries(transfers))for(const to of Object.keys(transfers)){
+ run(`newStudent('Course Test');s.course='${from}';s.month=23;s.slot=3;s.elapsed=60;s.reveals=[];overlay=null;s.pending={type:'year3Course'}`);
+ assert.deepEqual(Array.from(run('year3Courses()')),allowed);
+ const accepted=run(`chooseYear3Course('${to}')`);assert.equal(accepted,allowed.includes(to),`${from} → ${to}`);
+ assert.equal(run('s.course'),from,'Year 2 subjects must remain unchanged');
+ if(accepted){run('s=migrateSave(JSON.parse(localStorage.getItem(SAVE_KEY)))');assert.equal(run('s.year3Course.to'),to);run('tick(.1)');assert.equal(run('s.month'),24);assert.equal(run('s.course'),to);assert.deepEqual(Array.from(run('subjects()')),Array.from(run(`CURRICULUM[3]['${['SS','SSG'].includes(to)?'science':'arts'}']`)));}
+ else assert.equal(run('s.pending.type'),'year3Course','Invalid choices must not dismiss the decision');
+}
+for(const course of Object.keys(transfers)){
+ run(`newStudent('March Test');s.month=23;s.course='${course}';dispatch(2)`);
+ assert.equal(run('s.pending?.type'),course==='CE'?undefined:'year3Course');
+}
+for(const locale of ['ja','en','zh'])for(const [first,last]of [[40,70],[85,85],[40,35],[60,62]]){
+ run(`newStudent('<img src=x onerror=alert(1)>');lang='${locale}';s.reports=[{average:${first}},{average:${last}}];s.club='soccer';s.committees=[{year:3,id:4}];s.year3Course={from:'SS',to:'GL'};s.course='GL';s.prizes=[{month:18,title:L('優勝','First place','冠军')}];s.graduated=true;renderGraduation()`);
+ const html=element('app').innerHTML;
+ assert.ok(html.includes('teacher-letter'));assert.ok(html.includes('SS'));assert.ok(html.includes('GL'));assert.ok(!html.includes('<img src=x'));assert.ok(!html.includes('undefined'));
+ assert.ok(run('teacherComments().every(p=>typeof p==="string"&&p.length>0)'));
+}
+run("lang='ja';s.reports=[{average:40},{average:70}]");assert.ok(run("teacherComments().some(p=>p.includes('伸び'))"));
+run('s.reports=[{average:85},{average:85}]');assert.ok(run("teacherComments().some(p=>p.includes('高い水準'))"));
+run('s.reports=[{average:40},{average:35}]');assert.ok(run("teacherComments().some(p=>p.includes('相談'))"));
+run("s.year3Course=undefined;s.club=null;s.prizes=[];s.committees=[];renderGraduation()");assert.ok(element('app').innerHTML.includes('担任の先生から、あなたへ'),'Old graduation saves also receive a letter');
+console.log(`PASS: ${completed} full playthroughs; 9 automatic term reports, 15 exam events, 6 automatic TOEFL results; automatic feed share ${Math.round(Math.min(...autoShares)*100)}–${Math.round(Math.max(...autoShares)*100)}%, ${Math.min(...decisionTotals)}–${Math.max(...decisionTotals)} optional routine choices. ${run('INCIDENTS.length')} automatic incidents + ${run('EPISODES.length')} contextual episodes. Archives, score boundaries, pause/save behavior, migration and unique event decks verified. TOEFL baseline: ${rates.initial*100}% / ${rates.final*100}%. All 16 course pairs, April activation, and personalized teacher letters in 3 languages verified.`);
